@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pirates of the Caribbean Rating</title>
+  <style>
+    body {
+      font-family: 'Treasure Map Deadhand', cursive;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/84/1732_Herman_Moll_Map_of_the_West_Indies_and_Caribbean_-_Geographicus_-_WestIndies-moll-1732.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 25px;
+      border-radius: 10px;
+      border: 2px solid goldenrod;
+    }
+
+    .stars {
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .star {
+      font-size: 55px;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .star.active {
+      color: gold;
+      transform: scale(1.2);
+      text-shadow: 0 0 12px gold;
+    }
+
+    .star:hover {
+      transform: scale(1.3);
+    }
+
+    #rating-value {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 12px 25px;
+      border-radius: 10px;
+      border: 2px solid goldenrod;
+    }
+  </style>
+</head>
+<body>
+  <h1>Rate Like a Pirate ☠</h1>
+
+  <div class="stars" id="stars">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+
+  <div id="rating-value">Your rating: 0 / 5</div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stars = document.querySelectorAll('.star');
+      const ratingValue = document.getElementById('rating-value');
+      let rating = parseInt(localStorage.getItem('userRating')) || 0;
+
+      // Load saved rating
+      updateStars();
+      ratingValue.textContent = `Your rating: ${rating} / 5`; // <-- fixed (backticks)
+
+      stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          rating = index + 1;
+          localStorage.setItem('userRating', rating);
+          updateStars();
+          ratingValue.textContent = `Your rating: ${rating} / 5`; // <-- fixed (backticks)
+        });
+
+        star.addEventListener('mouseover', () => highlightStars(index));
+        star.addEventListener('mouseleave', updateStars);
+      });
+
+      function updateStars() {
+        stars.forEach((star, i) => {
+          star.classList.toggle('active', i < rating);
+        });
+      }
+
+      function highlightStars(index) {
+        stars.forEach((star, i) => {
+          star.classList.toggle('active', i <= index);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
